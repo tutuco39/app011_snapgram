@@ -1,15 +1,25 @@
-<p><%= link_to "← 戻る", posts_path %></p>
+<p class="list-header">
+  <%= link_to "← Back", posts_path, class: "link" %>
+</p>
 
-<div class="photo-show">
+<article class="detail">
   <% if @post.image.attached? %>
-    <div class="photo-main">
-      <%= image_tag @post.image.variant(resize_to_limit: [1200, 1200]) %>
+    <div class="detail-img">
+      <%= image_tag @post.image.variant(resize_to_limit: [2000, 2000]) %>
     </div>
   <% end %>
 
-  <div class="photo-meta">
-    <p><strong>Caption:</strong><br><%= simple_format @post.content.presence || "(なし)" %></p>
-    <p style="color:#666;">Posted: <%= l @post.created_at, format: :long %></p>
-    <%= button_to "削除", @post, method: :delete, data: { confirm: "削除しますか？" } %>
+  <div class="detail-meta">
+    <div>
+      <time datetime="<%= @post.created_at.iso8601 %>">
+        <%= @post.created_at.strftime("%b %d, %Y") %>
+      </time>
+      <p class="detail-caption"><%= simple_format(@post.content.presence || "(No caption)") %></p>
+    </div>
+    <div class="detail-actions">
+      <span class="likes"><%= @post.likes_count %> Likes</span>
+      <%= button_to "♥ Like", like_post_path(@post), method: :post, class: "like-btn" %>
+      <%= button_to "Delete", @post, method: :delete, data: { confirm: "Delete this post?" }, class: "danger-btn" %>
+    </div>
   </div>
-</div>
+</article>
