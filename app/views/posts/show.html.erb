@@ -1,2 +1,15 @@
-<h1>Posts#show</h1>
-<p>Find me in app/views/posts/show.html.erb</p>
+<p><%= link_to "← 戻る", posts_path %></p>
+
+<div class="photo-show">
+  <% if @post.image.attached? %>
+    <div class="photo-main">
+      <%= image_tag @post.image.variant(resize_to_limit: [1200, 1200]) %>
+    </div>
+  <% end %>
+
+  <div class="photo-meta">
+    <p><strong>Caption:</strong><br><%= simple_format @post.content.presence || "(なし)" %></p>
+    <p style="color:#666;">Posted: <%= l @post.created_at, format: :long %></p>
+    <%= button_to "削除", @post, method: :delete, data: { confirm: "削除しますか？" } %>
+  </div>
+</div>

@@ -1,2 +1,12 @@
-<h1>Posts#index</h1>
-<p>Find me in app/views/posts/index.html.erb</p>
+<h1>Photos</h1>
+<p><%= link_to "新規投稿", new_post_path %></p>
+
+<div class="photo-grid">
+  <% @posts.each do |post| %>
+    <% if post.image.attached? %>
+      <%= link_to post_path(post), class: "photo-tile" do %>
+        <%= image_tag post.image.variant(resize_to_fill: [600, 600]) %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>
