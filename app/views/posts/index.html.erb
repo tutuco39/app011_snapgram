@@ -1,12 +1,36 @@
-<h1>Photos</h1>
-<p><%= link_to "新規投稿", new_post_path %></p>
+<h1 class="sr-only">Photos</h1>
 
-<div class="photo-grid">
+<header class="topbar">
+  <div class="container row-between">
+    <div class="brand">Photos</div>
+    <%= link_to "New Post", new_post_path, class: "btn" %>
+  </div>
+</header>
+
+<div class="feed">
   <% @posts.each do |post| %>
-    <% if post.image.attached? %>
-      <%= link_to post_path(post), class: "photo-tile" do %>
-        <%= image_tag post.image.variant(resize_to_fill: [600, 600]) %>
+    <article class="feed-item">
+      <% if post.image.attached? %>
+        <%= link_to post_path(post), class: "thumb" do %>
+          <%= image_tag post.image.variant(resize_to_limit: [800, 800]), class: "thumb-img" %>
+        <% end %>
       <% end %>
-    <% end %>
+
+      <div class="meta">
+        <div class="left">
+          <time datetime="<%= post.created_at.iso8601 %>">
+            <%= post.created_at.strftime("%b %d, %Y") %>
+          </time>
+          <% if post.content.present? %>
+            <p class="caption"><%= truncate(post.content, length: 60) %></p>
+          <% end %>
+        </div>
+        <div class="right">
+          <span class="likes"><%= (post.respond_to?(:likes_count) ? post.likes_count : 0) %> Likes</span>
+          <%= button_to "♥ Like", like_post_path(post), method: :post,
+                class: "like-btn", form: { class: "inline-form" } %>
+        </div>
+      </div>
+    </article>
   <% end %>
 </div>
